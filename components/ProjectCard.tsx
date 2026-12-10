@@ -44,9 +44,10 @@ export function ProjectCard({
     <motion.article
       layout
       initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3), ease: CINEMA_EASE }}
+      transition={{ duration: 0.55, delay: Math.min(index * 0.06, 0.25), ease: CINEMA_EASE }}
       className={featuredSpan ? "lg:col-span-2" : "lg:col-span-1"}
     >
       <button
@@ -57,8 +58,12 @@ export function ProjectCard({
         data-cursor="WATCH"
         className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C6FF00]"
       >
-        {/* Thumbnail + Lazy Hover Preview Video */}
-        <div
+        {/* Thumbnail + Clip-Path Reveal + Lazy Hover Preview Video */}
+        <motion.div
+          initial={{ clipPath: "inset(6% 0% 6% 0%)" }}
+          whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.8, ease: CINEMA_EASE }}
           className={`relative w-full overflow-hidden border border-white/10 bg-[#111111] transition-colors duration-500 group-hover:border-[#C6FF00]/60 ${
             featuredSpan ? "aspect-[16/9] lg:aspect-[21/10]" : "aspect-[16/10]"
           }`}
@@ -94,7 +99,7 @@ export function ProjectCard({
 
           {/* Top Meta Badges */}
           <div className="absolute inset-x-4 top-4 flex items-center justify-between sm:inset-x-6 sm:top-5">
-            <span className="border border-white/15 bg-[#080808]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 backdrop-blur-md">
+            <span className="border border-white/15 bg-[#080808]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/90 backdrop-blur-md transition-colors duration-300 group-hover:border-[#C6FF00]/50">
               {project.category}
             </span>
             <span className="font-mono text-xs text-white/75">
@@ -102,10 +107,33 @@ export function ProjectCard({
             </span>
           </div>
 
-          {/* Animated Play Button */}
+          {/* Animated Play Button with Orbital Ring */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-white/30 bg-[#080808]/70 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-110 group-hover:border-[#C6FF00] group-hover:bg-[#C6FF00] group-hover:text-[#080808]">
-              <Play className="h-5 w-5 fill-current ml-0.5 transition-transform duration-300 group-hover:scale-110" />
+            <div className="relative flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center">
+              <motion.svg
+                viewBox="0 0 80 80"
+                animate={isHovered ? { rotate: 360 } : { rotate: 0 }}
+                transition={
+                  isHovered
+                    ? { duration: 7, repeat: Infinity, ease: "linear" }
+                    : { duration: 0.4 }
+                }
+                className="pointer-events-none absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+              >
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="38"
+                  fill="none"
+                  stroke="#C6FF00"
+                  strokeWidth="1.2"
+                  strokeDasharray="6 6"
+                />
+              </motion.svg>
+
+              <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full border border-white/30 bg-[#080808]/70 text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#C6FF00] group-hover:bg-[#C6FF00] group-hover:text-[#080808]">
+                <Play className="h-5 w-5 fill-current ml-0.5 transition-transform duration-300 group-hover:scale-110" />
+              </div>
             </div>
           </div>
 
@@ -118,7 +146,7 @@ export function ProjectCard({
               Open Cut <ArrowUpRight className="h-3.5 w-3.5 text-[#C6FF00]" />
             </span>
           </div>
-        </div>
+        </motion.div>
 
         {/* Editorial Caption Below Frame */}
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">

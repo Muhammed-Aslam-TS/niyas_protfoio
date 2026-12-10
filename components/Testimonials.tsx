@@ -19,8 +19,12 @@ export function Testimonials() {
   };
 
   return (
-    <section
+    <motion.section
       id="testimonials"
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.75, ease: CINEMA_EASE }}
       className="relative border-t border-white/10 bg-[#111111] py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
@@ -102,6 +106,6 @@ export function Testimonials() {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

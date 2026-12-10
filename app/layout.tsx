@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ScrollProgressHUD } from "@/components/ScrollProgressHUD";
 import { SITE_CONFIG } from "@/data/site";
 
 const syne = Syne({
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-screen bg-[#080808] text-white antialiased selection:bg-[#C6FF00] selection:text-[#080808]">
         <SmoothScrollProvider>
           <CustomCursor />
+          <ScrollProgressHUD />
           <Navbar />
           <div className="film-grain pointer-events-none fixed inset-0 z-[1] opacity-40" aria-hidden="true" />
           <div className="relative z-10 flex min-h-screen flex-col">

@@ -4,6 +4,8 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Preloader } from "@/components/Preloader";
 import { Hero } from "@/components/Hero";
+import { MotionMarquee } from "@/components/MotionMarquee";
+import { AnimatedDivider } from "@/components/AnimatedDivider";
 import { Projects } from "@/components/Projects";
 
 const Showreel = dynamic(() =>
@@ -32,12 +34,16 @@ export function HomeClient() {
     <>
       <Preloader onComplete={() => setPreloaderDone(true)} />
       <Hero ready={preloaderDone} />
+      <MotionMarquee />
       <Showreel />
+      <AnimatedDivider />
       <Projects />
+      <AnimatedDivider />
       <Services />
       <About />
       <CreativeProcess />
       <Testimonials />
+      <AnimatedDivider />
       <Contact />
     </>
   );

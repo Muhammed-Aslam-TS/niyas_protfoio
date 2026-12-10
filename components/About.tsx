@@ -24,6 +24,7 @@ export function About({ showFullPageLink = true }: AboutProps) {
 
     const { gsap } = ensureGsapRegistered();
     const bars = section.querySelectorAll("[data-skill-bar]");
+    const cards = section.querySelectorAll("[data-about-card]");
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -36,6 +37,23 @@ export function About({ showFullPageLink = true }: AboutProps) {
           scrollTrigger: {
             trigger: portrait,
             start: "top 82%",
+            once: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 20 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.05,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 72%",
             once: true,
           },
         }
@@ -128,7 +146,8 @@ export function About({ showFullPageLink = true }: AboutProps) {
               {SITE_CONFIG.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="border border-white/10 bg-[#080808] p-4"
+                  data-about-card
+                  className="border border-white/10 bg-[#080808] p-4 transition-colors duration-300 hover:border-[#C6FF00]/40"
                 >
                   <p className="font-display text-2xl sm:text-3xl font-extrabold text-[#C6FF00]">
                     {stat.value}
@@ -166,7 +185,8 @@ export function About({ showFullPageLink = true }: AboutProps) {
                 {SITE_CONFIG.softwareSkills.map((skill) => (
                   <div
                     key={skill.name}
-                    className="group border border-white/10 bg-[#080808] p-4 transition-colors duration-300 hover:border-[#C6FF00]/50"
+                    data-about-card
+                    className="group border border-white/10 bg-[#080808] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C6FF00]/50"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">

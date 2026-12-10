@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { PROJECT_CATEGORIES } from "@/data/projects";
 import { SplitText } from "@/components/SplitText";
 import { MagneticButton } from "@/components/MagneticButton";
+import { CINEMA_EASE } from "@/lib/animations";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -55,7 +57,13 @@ export function Contact() {
 
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Direct Channels & Socials */}
-          <div className="lg:col-span-5 space-y-8">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: CINEMA_EASE }}
+            className="lg:col-span-5 space-y-8"
+          >
             <div className="space-y-4">
               <div className="border border-white/12 bg-[#111111] p-5 transition-colors hover:border-[#C6FF00]/50">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#999999]">
@@ -125,10 +133,16 @@ export function Contact() {
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Interactive Inquiry Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: CINEMA_EASE }}
+            className="lg:col-span-7"
+          >
             <div className="border border-white/12 bg-[#111111] p-6 sm:p-10">
               {submitted ? (
                 <div className="flex min-h-[360px] flex-col items-start justify-center space-y-5">
@@ -255,7 +269,7 @@ export function Contact() {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
