@@ -94,9 +94,9 @@ export function CustomCursor() {
         style={{ opacity: 0 }}
         className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,background-color,border-color] duration-200 flex items-center justify-center ${
           variant === "label"
-            ? "h-20 w-20 bg-[#C6FF00] text-[#080808] border border-[#C6FF00]"
+            ? "h-20 w-20 bg-[#9999FF] text-[#0B0D10] border border-[#9999FF]"
             : variant === "pointer"
-            ? "h-11 w-11 border border-[#C6FF00] bg-[#C6FF00]/10"
+            ? "h-11 w-11 border border-[#9999FF] bg-[#9999FF]/10"
             : "h-8 w-8 border border-white/40 bg-transparent"
         }`}
       >
@@ -112,7 +112,7 @@ export function CustomCursor() {
         className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-150 ${
           variant === "label"
             ? "h-0 w-0 opacity-0"
-            : "h-1.5 w-1.5 bg-[#C6FF00]"
+            : "h-1.5 w-1.5 bg-[#9999FF]"
         }`}
       />
     </div>

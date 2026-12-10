@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { scrollToTarget } from "@/components/SmoothScrollProvider";
 import { CINEMA_EASE } from "@/lib/animations";
@@ -21,29 +21,27 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [mobileOpen]);
+  }, [menuOpen]);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     item: (typeof NAV_ITEMS)[number]
   ) => {
-    setMobileOpen(false);
+    setMenuOpen(false);
     if (pathname === "/") {
       e.preventDefault();
       scrollToTarget(item.anchor);
@@ -59,13 +57,14 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${
           scrolled
-            ? "bg-[#080808]/88 backdrop-blur-xl border-b border-white/10 py-3.5"
-            : "bg-gradient-to-b from-[#080808]/80 to-transparent py-5"
+            ? "bg-[#0B0D10]/85 backdrop-blur-xl border-b border-white/10 py-3"
+            : "bg-transparent py-4"
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-10">
+          {/* Clean Logo */}
           <Link
             href="/"
             onClick={(e) => {
@@ -74,42 +73,43 @@ export function Navbar() {
                 scrollToTarget("#home");
               }
             }}
-            className="group flex items-center gap-3"
+            className="group flex items-center gap-2.5"
             aria-label={`${SITE_CONFIG.name} Home`}
           >
-            <span className="relative flex h-9 w-9 items-center justify-center border border-white/20 bg-[#111111] font-display text-xs font-bold tracking-wider text-white transition-colors duration-300 group-hover:border-[#C6FF00] group-hover:text-[#C6FF00]">
-              {SITE_CONFIG.initials}
-              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#C6FF00]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#9999FF] font-display text-xs font-extrabold text-[#0B0D10] transition-transform duration-200 group-hover:scale-105">
+              Ae
             </span>
-            <span className="hidden sm:flex flex-col">
-              <span className="font-display text-sm font-bold tracking-[0.18em] text-white">
-                {SITE_CONFIG.name}
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#999999]">
-                Film &amp; Motion
-              </span>
+            <span className="font-display text-xs sm:text-sm font-semibold tracking-tight text-white">
+              {SITE_CONFIG.name}
             </span>
           </Link>
 
-          <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-8">
+          {/* Clean Minimal Desktop Links */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden md:flex items-center gap-7"
+          >
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                (item.route !== "/" && pathname === item.route) ||
-                (item.route === "/" && pathname === "/");
+              const isActive = item.route !== "/" && pathname === item.route;
               return (
                 <Link
                   key={item.label}
                   href={pathname === "/" ? item.anchor : item.route}
                   onClick={(e) => handleNavClick(e, item)}
-                  className="group relative py-1 text-xs font-medium uppercase tracking-[0.2em] text-[#999999] transition-colors duration-300 hover:text-white"
+                  className={`text-xs font-medium tracking-wide transition-colors duration-200 ${
+                    isActive
+                      ? "text-[#9999FF]"
+                      : "text-white/70 hover:text-white"
+                  }`}
                 >
-                  <span className={isActive && pathname !== "/" ? "text-[#C6FF00]" : ""}>
-                    {item.label}
-                  </span>
-                  <span className="absolute bottom-0 left-0 h-[1.5px] w-0 bg-[#C6FF00] transition-all duration-300 group-hover:w-full" />
+                  {item.label}
                 </Link>
               );
             })}
+          </nav>
+
+          {/* Single Clean CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
             <Link
               href="/contact"
               onClick={(e) => {
@@ -118,72 +118,54 @@ export function Navbar() {
                   scrollToTarget("#contact");
                 }
               }}
-              className="ml-2 inline-flex items-center gap-1.5 border border-[#C6FF00]/60 bg-[#C6FF00]/10 px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6FF00] transition-all duration-300 hover:bg-[#C6FF00] hover:text-[#080808]"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#9999FF] px-4 py-2 text-xs font-bold text-[#0B0D10] transition-all duration-200 hover:bg-white"
             >
-              Book a Cut
+              <span>Let&apos;s Talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-          </nav>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center border border-white/15 bg-[#111111]/80 text-white transition-colors hover:border-[#C6FF00] hover:text-[#C6FF00]"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#13161C] text-white"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
         </div>
       </header>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
-        {mobileOpen && (
+        {menuOpen && (
           <motion.div
             initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
             animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
             exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.45, ease: CINEMA_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#080808] px-6 pb-10 pt-28 md:hidden"
+            transition={{ duration: 0.4, ease: CINEMA_EASE }}
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0B0D10]/98 px-6 pb-10 pt-24 backdrop-blur-xl md:hidden"
           >
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col divide-y divide-white/10 border-y border-white/10">
               {NAV_ITEMS.map((item, idx) => (
-                <motion.div
+                <Link
                   key={item.label}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + idx * 0.06, duration: 0.45, ease: CINEMA_EASE }}
+                  href={pathname === "/" ? item.anchor : item.route}
+                  onClick={(e) => handleNavClick(e, item)}
+                  className="flex items-center justify-between py-4"
                 >
-                  <Link
-                    href={pathname === "/" ? item.anchor : item.route}
-                    onClick={(e) => handleNavClick(e, item)}
-                    className="flex items-baseline justify-between border-b border-white/10 pb-3 font-display text-3xl font-bold uppercase tracking-tight text-white hover:text-[#C6FF00]"
-                  >
-                    <span>{item.label}</span>
-                    <span className="font-mono text-xs text-[#999999]">0{idx + 1}</span>
-                  </Link>
-                </motion.div>
+                  <span className="font-display text-2xl font-bold text-white">
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-xs text-[#9999FF]">0{idx + 1}</span>
+                </Link>
               ))}
             </div>
 
-            <div className="space-y-4 border-t border-white/10 pt-6">
-              <div className="flex items-center gap-2 font-mono text-xs text-[#C6FF00]">
-                <span className="h-2 w-2 rounded-full bg-[#C6FF00] animate-pulse" />
-                {SITE_CONFIG.availability}
-              </div>
-              <div className="flex flex-wrap gap-4 text-xs uppercase tracking-[0.16em] text-[#999999]">
-                {SITE_CONFIG.contact.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white"
-                  >
-                    {s.label}
-                  </a>
-                ))}
-              </div>
+            <div className="space-y-2 text-xs text-[#999999]">
+              <p className="font-mono text-[#9999FF]">{SITE_CONFIG.availability}</p>
+              <p>{SITE_CONFIG.contact.email}</p>
             </div>
           </motion.div>
         )}

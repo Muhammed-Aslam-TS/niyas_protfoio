@@ -1,28 +1,30 @@
 import type { Metadata } from "next";
-import { Syne, Inter, JetBrains_Mono } from "next/font/google";
+import { Outfit, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CustomCursor } from "@/components/CustomCursor";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressHUD } from "@/components/ScrollProgressHUD";
+import { AfterEffectsBackdrop } from "@/components/AfterEffectsBackdrop";
 import { SITE_CONFIG } from "@/data/site";
 
-const syne = Syne({
-  variable: "--font-syne",
+const displayFont = Outfit({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const bodyFont = DM_Sans({
+  variable: "--font-body-face",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const monoFont = IBM_Plex_Mono({
+  variable: "--font-mono-face",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
@@ -72,14 +74,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      suppressHydrationWarning
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} dark`}
     >
-      <body className="min-h-screen bg-[#080808] text-white antialiased selection:bg-[#C6FF00] selection:text-[#080808]">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen bg-[#0B0D10] text-white antialiased selection:bg-[#9999FF] selection:text-[#0B0D10]"
+      >
         <SmoothScrollProvider>
           <CustomCursor />
           <ScrollProgressHUD />
           <Navbar />
-          <div className="film-grain pointer-events-none fixed inset-0 z-[1] opacity-40" aria-hidden="true" />
+          <AfterEffectsBackdrop />
+          <div className="film-grain pointer-events-none fixed inset-0 z-[2] opacity-30" aria-hidden="true" />
           <div className="relative z-10 flex min-h-screen flex-col">
             <main className="flex-1">{children}</main>
             <Footer />

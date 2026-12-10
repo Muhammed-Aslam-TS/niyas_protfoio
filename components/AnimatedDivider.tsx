@@ -35,7 +35,7 @@ export function AnimatedDivider() {
     <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <div
         ref={lineRef}
-        className="h-[1px] w-full origin-left bg-gradient-to-r from-[#C6FF00]/70 via-white/20 to-transparent"
+        className="h-[1px] w-full origin-left bg-gradient-to-r from-[#9999FF]/70 via-white/20 to-transparent"
       />
     </div>
   );

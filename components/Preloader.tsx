@@ -90,7 +90,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
     <div
       ref={overlayRef}
       style={{ clipPath: "inset(0 0 0% 0)" }}
-      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#080808] px-6 py-8 sm:px-12 sm:py-10"
+      className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0B0D10] px-6 py-8 sm:px-12 sm:py-10"
       aria-label="Loading portfolio"
     >
       <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.22em] text-[#999999]">
@@ -99,11 +99,11 @@ export function Preloader({ onComplete }: PreloaderProps) {
       </div>
 
       <div ref={logoRef} className="mx-auto flex flex-col items-center text-center">
-        <div className="relative mb-5 flex h-20 w-20 items-center justify-center border border-white/20 bg-[#111111]">
-          <span className="font-display text-3xl font-extrabold tracking-wider text-white">
+        <div className="relative mb-5 flex h-20 w-20 items-center justify-center border border-white/20 bg-[#12151B]">
+          <span className="font-display text-2xl font-semibold tracking-wider text-white">
             {SITE_CONFIG.initials}
           </span>
-          <span className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-[#C6FF00]" />
+          <span className="absolute -right-1.5 -top-1.5 h-3 w-3 rounded-full bg-[#9999FF]" />
         </div>
         <p className="font-display text-sm font-bold uppercase tracking-[0.35em] text-white/90">
           {SITE_CONFIG.name}
@@ -118,7 +118,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#999999]">
             Buffering Master Reel
           </span>
-          <span className="font-mono text-3xl sm:text-4xl font-semibold tabular-nums text-[#C6FF00]">
+          <span className="font-mono text-xl sm:text-2xl font-semibold tabular-nums text-[#9999FF]">
             {String(percent).padStart(3, "0")}%
           </span>
         </div>
@@ -126,7 +126,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
           <div
             ref={barRef}
             style={{ transform: "scaleX(0)" }}
-            className="h-full w-full origin-left bg-[#C6FF00]"
+            className="h-full w-full origin-left bg-[#9999FF]"
           />
         </div>
       </div>

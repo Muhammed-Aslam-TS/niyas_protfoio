@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, MessageCircle, Send } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 import { PROJECT_CATEGORIES } from "@/data/projects";
-import { SplitText } from "@/components/SplitText";
+import { StudioSectionHeader } from "@/components/StudioSectionHeader";
 import { MagneticButton } from "@/components/MagneticButton";
 import { CINEMA_EASE } from "@/lib/animations";
 
@@ -38,77 +38,71 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative border-t border-white/10 bg-[#080808] py-20 sm:py-28 lg:py-36"
+      className="relative bg-transparent py-20 sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-14 max-w-4xl">
-          <p className="mb-3 font-mono text-xs uppercase tracking-[0.24em] text-[#C6FF00]">
-            07 // Start a Collaboration
-          </p>
-          <SplitText
-            text={"HAVE A STORY\nTO TELL?"}
-            as="h2"
-            className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.92] tracking-tight text-white"
-          />
-          <p className="mt-5 text-lg sm:text-xl text-[#999999]">
-            Let&apos;s turn your vision into something unforgettable.
-          </p>
-        </div>
+        <StudioSectionHeader
+          label="Let's Roll"
+          fileLeft="BRIEF_2026.PDF"
+          fileRight="FINAL_EXPORT.MP4"
+          title={"HAVE A STORY\nTO TELL?"}
+          description="Let's turn your vision into something unforgettable."
+        />
 
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12">
           {/* Direct Channels & Socials */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, ease: CINEMA_EASE }}
-            className="lg:col-span-5 space-y-8"
+            transition={{ duration: 0.7, ease: CINEMA_EASE }}
+            className="lg:col-span-5 space-y-4"
           >
-            <div className="space-y-4">
-              <div className="border border-white/12 bg-[#111111] p-5 transition-colors hover:border-[#C6FF00]/50">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#999999]">
-                  Direct Studio Email
-                </span>
-                <div className="mt-2 flex items-center justify-between gap-3">
-                  <a
-                    href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="inline-flex items-center gap-2.5 font-display text-lg sm:text-xl font-bold text-white hover:text-[#C6FF00]"
-                  >
-                    <Mail className="h-5 w-5 text-[#C6FF00]" />
-                    <span>{SITE_CONFIG.contact.email}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="flex h-9 w-9 items-center justify-center border border-white/15 bg-[#080808] text-[#999999] transition-colors hover:border-[#C6FF00] hover:text-[#C6FF00]"
-                  >
-                    {copied ? <Check className="h-4 w-4 text-[#C6FF00]" /> : <Copy className="h-4 w-4" />}
-                  </button>
-                </div>
+            <div className="rounded-2xl border border-white/10 bg-[#13161C] p-6 transition-colors hover:border-[#9999FF]/45">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#999999]">
+                Direct Studio Email
+              </span>
+              <div className="mt-2 flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${SITE_CONFIG.contact.email}`}
+                  className="inline-flex items-center gap-2 font-display text-sm sm:text-base font-semibold text-white hover:text-[#9999FF]"
+                >
+                  <Mail className="h-5 w-5 text-[#9999FF]" />
+                  <span>{SITE_CONFIG.contact.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0B0D10] text-[#999999] transition-colors hover:border-[#9999FF] hover:text-[#9999FF]"
+                >
+                  {copied ? <Check className="h-4 w-4 text-[#9999FF]" /> : <Copy className="h-4 w-4" />}
+                </button>
               </div>
-
-              <a
-                href={SITE_CONFIG.contact.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-white/12 bg-[#111111] p-5 transition-colors hover:border-[#C6FF00]/50"
-              >
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#999999]">
-                    WhatsApp Production Desk
-                  </span>
-                  <p className="mt-2 flex items-center gap-2.5 font-display text-lg font-bold text-white group-hover:text-[#C6FF00]">
-                    <MessageCircle className="h-5 w-5 text-[#C6FF00]" />
-                    <span>{SITE_CONFIG.contact.whatsappDisplay}</span>
-                  </p>
-                </div>
-                <ArrowUpRight className="h-5 w-5 text-[#999999] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#C6FF00]" />
-              </a>
             </div>
 
-            <div>
-              <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-[#999999]">
+            <a
+              href={SITE_CONFIG.contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#13161C] p-6 transition-colors hover:border-[#9999FF]/45"
+            >
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#999999]">
+                  WhatsApp Production Desk
+                </span>
+                <p className="mt-2 flex items-center gap-2 font-display text-sm sm:text-base font-semibold text-white group-hover:text-[#9999FF]">
+                  <MessageCircle className="h-5 w-5 text-[#9999FF]" />
+                  <span>{SITE_CONFIG.contact.whatsappDisplay}</span>
+                </p>
+              </div>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0B0D10] text-[#999999] transition-colors group-hover:border-[#9999FF] group-hover:bg-[#9999FF] group-hover:text-[#0B0D10]">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </a>
+
+            <div className="pt-2">
+              <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#999999]">
                 Connect Across Platforms
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -118,13 +112,13 @@ export function Contact() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-white/12 bg-[#111111] px-4 py-3.5 transition-colors hover:border-[#C6FF00] hover:bg-[#C6FF00] hover:text-[#080808]"
+                    className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#13161C] px-4 py-3.5 transition-colors hover:border-[#9999FF] hover:bg-[#9999FF] hover:text-[#0B0D10]"
                   >
                     <div>
-                      <p className="font-display text-sm font-bold uppercase">
+                      <p className="font-display text-sm font-bold">
                         {social.label}
                       </p>
-                      <p className="font-mono text-[10px] text-[#999999] group-hover:text-[#080808]/80">
+                      <p className="font-mono text-[10px] text-[#999999] group-hover:text-[#0B0D10]/80">
                         {social.handle}
                       </p>
                     </div>
@@ -135,26 +129,26 @@ export function Contact() {
             </div>
           </motion.div>
 
-          {/* Interactive Inquiry Form */}
+          {/* Rounded Videofolio Inquiry Form */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.75, delay: 0.1, ease: CINEMA_EASE }}
+            transition={{ duration: 0.7, delay: 0.08, ease: CINEMA_EASE }}
             className="lg:col-span-7"
           >
-            <div className="border border-white/12 bg-[#111111] p-6 sm:p-10">
+            <div className="rounded-[24px] border border-white/10 bg-[#13161C] p-6 sm:p-10">
               {submitted ? (
                 <div className="flex min-h-[360px] flex-col items-start justify-center space-y-5">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#C6FF00] text-[#080808]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#9999FF] text-[#0B0D10]">
                     <Check className="h-6 w-6" />
                   </span>
-                  <h3 className="font-display text-3xl font-extrabold uppercase text-white">
+                  <h3 className="font-display text-2xl font-bold text-white">
                     Brief Received.
                   </h3>
-                  <p className="max-w-lg text-base leading-relaxed text-[#999999]">
+                  <p className="max-w-lg text-sm leading-relaxed text-[#999999]">
                     Thanks, <span className="text-white">{name}</span>. Your{" "}
-                    <span className="text-[#C6FF00]">{projectType}</span> inquiry is
+                    <span className="text-[#9999FF]">{projectType}</span> inquiry is
                     queued in the studio pipeline. Expect a response within 24 hours.
                   </p>
                   <button
@@ -165,18 +159,18 @@ export function Contact() {
                       setEmail("");
                       setMessage("");
                     }}
-                    className="border border-white/20 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-white hover:border-[#C6FF00] hover:text-[#C6FF00]"
+                    className="rounded-full border border-white/20 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-white hover:border-[#9999FF] hover:text-[#9999FF]"
                   >
                     Send Another Brief
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid gap-6 sm:grid-cols-2">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid gap-5 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-[#999999]"
+                        className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#999999]"
                       >
                         Your Name *
                       </label>
@@ -187,14 +181,14 @@ export function Contact() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Alex Mercer"
-                        className="w-full border border-white/15 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#C6FF00] focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#0B0D10] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#9999FF] focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-[#999999]"
+                        className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#999999]"
                       >
                         Email Address *
                       </label>
@@ -205,7 +199,7 @@ export function Contact() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@studio.com"
-                        className="w-full border border-white/15 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#C6FF00] focus:outline-none"
+                        className="w-full rounded-xl border border-white/15 bg-[#0B0D10] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#9999FF] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -213,7 +207,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-[#999999]"
+                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#999999]"
                     >
                       Project Type
                     </label>
@@ -221,7 +215,7 @@ export function Contact() {
                       id="contact-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full border border-white/15 bg-[#080808] px-4 py-3.5 text-sm text-white focus:border-[#C6FF00] focus:outline-none"
+                      className="w-full rounded-xl border border-white/15 bg-[#0B0D10] px-4 py-3.5 text-sm text-white focus:border-[#9999FF] focus:outline-none"
                     >
                       {projectOptions.map((opt) => (
                         <option key={opt} value={opt}>
@@ -237,7 +231,7 @@ export function Contact() {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-[#999999]"
+                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[#999999]"
                     >
                       Project Brief &amp; Timeline *
                     </label>
@@ -248,21 +242,21 @@ export function Contact() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Tell me about the film, target runtime, references, and delivery window..."
-                      className="w-full resize-none border border-white/15 bg-[#080808] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#C6FF00] focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-white/15 bg-[#0B0D10] px-4 py-3.5 text-sm text-white placeholder:text-white/30 focus:border-[#9999FF] focus:outline-none"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#999999]">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#999999]">
                       Response within 24 hrs
                     </span>
 
                     <MagneticButton
                       type="submit"
                       cursorText="SEND"
-                      className="bg-[#C6FF00] px-8 py-4 font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#080808] hover:bg-white"
+                      className="rounded-full bg-[#9999FF] px-8 py-3.5 font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#0B0D10] hover:bg-white"
                     >
-                      <span>Send Inquiry</span>
+                      <span>Start Creating</span>
                       <Send className="h-4 w-4" />
                     </MagneticButton>
                   </div>

@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { Preloader } from "@/components/Preloader";
 import { Hero } from "@/components/Hero";
 import { MotionMarquee } from "@/components/MotionMarquee";
-import { AnimatedDivider } from "@/components/AnimatedDivider";
 import { Projects } from "@/components/Projects";
 
 const Showreel = dynamic(() =>
@@ -23,6 +22,9 @@ const CreativeProcess = dynamic(() =>
 const Testimonials = dynamic(() =>
   import("@/components/Testimonials").then((mod) => mod.Testimonials)
 );
+const FaqAccordion = dynamic(() =>
+  import("@/components/FaqAccordion").then((mod) => mod.FaqAccordion)
+);
 const Contact = dynamic(() =>
   import("@/components/Contact").then((mod) => mod.Contact)
 );
@@ -36,14 +38,12 @@ export function HomeClient() {
       <Hero ready={preloaderDone} />
       <MotionMarquee />
       <Showreel />
-      <AnimatedDivider />
       <Projects />
-      <AnimatedDivider />
       <Services />
       <About />
       <CreativeProcess />
       <Testimonials />
-      <AnimatedDivider />
+      <FaqAccordion />
       <Contact />
     </>
   );

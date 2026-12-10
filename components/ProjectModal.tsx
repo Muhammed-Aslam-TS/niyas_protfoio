@@ -96,19 +96,19 @@ function ProjectModalContent({
       exit={{ opacity: 0, y: 20, scale: 0.98 }}
       transition={{ duration: 0.45, ease: CINEMA_EASE }}
       onClick={(e) => e.stopPropagation()}
-      className="relative w-full max-w-6xl border border-white/15 bg-[#111111] p-5 sm:p-8 lg:p-10"
+      className="relative w-full max-w-6xl rounded-[28px] border border-white/15 bg-[#13161C] p-5 sm:p-8 lg:p-10"
     >
       {/* Header Bar */}
       <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/10 pb-6">
         <div>
           <div className="mb-2 flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em]">
-            <span className="text-[#C6FF00]">{project.category}</span>
+            <span className="text-[#9999FF]">{project.category}</span>
             <span className="text-[#999999]">{"//"}</span>
             <span className="text-[#999999]">{project.client}</span>
             <span className="text-[#999999]">{"//"}</span>
             <span className="text-[#999999]">{project.year}</span>
           </div>
-          <h2 className="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight text-white">
+          <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold uppercase tracking-tight text-white">
             {project.title}
           </h2>
         </div>
@@ -117,7 +117,7 @@ function ProjectModalContent({
           type="button"
           onClick={onClose}
           aria-label="Close project presentation"
-          className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/15 bg-[#080808] text-white transition-colors hover:border-[#C6FF00] hover:text-[#C6FF00]"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#0B0D10] text-white transition-colors hover:border-[#9999FF] hover:text-[#9999FF]"
         >
           <X className="h-5 w-5" />
         </button>
@@ -126,7 +126,7 @@ function ProjectModalContent({
       {/* Large Video Player */}
       <div
         ref={playerBoxRef}
-        className="group relative aspect-video w-full overflow-hidden border border-white/15 bg-[#080808]"
+        className="group relative aspect-video w-full overflow-hidden rounded-[20px] border border-white/15 bg-[#0B0D10]"
       >
         <video
           ref={videoRef}
@@ -148,7 +148,7 @@ function ProjectModalContent({
           <source src={project.videoUrl} type="video/mp4" />
         </video>
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/85 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D10]/85 via-transparent to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
           <div
@@ -159,7 +159,7 @@ function ProjectModalContent({
             <div className="h-1 w-full bg-white/25">
               <div
                 style={{ width: `${progressPct}%` }}
-                className="h-full bg-[#C6FF00]"
+                className="h-full bg-[#9999FF]"
               />
             </div>
           </div>
@@ -170,7 +170,7 @@ function ProjectModalContent({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause video" : "Play video"}
-                className="flex h-9 w-9 items-center justify-center border border-white/20 bg-[#080808]/85 text-white hover:border-[#C6FF00] hover:text-[#C6FF00]"
+                className="flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0B0D10]/85 text-white hover:border-[#9999FF] hover:text-[#9999FF]"
               >
                 {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
               </button>
@@ -178,7 +178,7 @@ function ProjectModalContent({
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? "Unmute video" : "Mute video"}
-                className="flex h-9 w-9 items-center justify-center border border-white/20 bg-[#080808]/85 text-white hover:border-[#C6FF00] hover:text-[#C6FF00]"
+                className="flex h-9 w-9 items-center justify-center border border-white/20 bg-[#0B0D10]/85 text-white hover:border-[#9999FF] hover:text-[#9999FF]"
               >
                 {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
@@ -194,7 +194,7 @@ function ProjectModalContent({
               type="button"
               onClick={toggleFullscreen}
               aria-label="Toggle fullscreen"
-              className="flex h-9 items-center gap-2 border border-white/20 bg-[#080808]/85 px-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white hover:border-[#C6FF00] hover:text-[#C6FF00]"
+              className="flex h-9 items-center gap-2 border border-white/20 bg-[#0B0D10]/85 px-3 font-mono text-[11px] uppercase tracking-[0.16em] text-white hover:border-[#9999FF] hover:text-[#9999FF]"
             >
               <Maximize2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Fullscreen</span>
@@ -207,25 +207,25 @@ function ProjectModalContent({
       <div className="mt-8 grid gap-10 border-b border-white/10 pb-10 lg:grid-cols-12">
         <div className="lg:col-span-7 space-y-6">
           <div>
-            <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF00]">
+            <h3 className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-[#9999FF]">
               Director&apos;s Notes &amp; Story
             </h3>
-            <p className="text-base leading-relaxed text-white/90">
+            <p className="text-sm leading-relaxed text-white/90">
               {project.description}
             </p>
           </div>
 
           <div>
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF00]">
+            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#9999FF]">
               Editing Techniques
             </h3>
             <ul className="grid gap-2.5 sm:grid-cols-2">
               {project.editingTechniques.map((tech) => (
                 <li
                   key={tech}
-                  className="flex items-start gap-2.5 border border-white/10 bg-[#080808] px-3.5 py-2.5 text-sm text-[#999999]"
+                  className="flex items-start gap-2.5 border border-white/10 bg-[#0B0D10] px-3.5 py-2.5 text-sm text-[#999999]"
                 >
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C6FF00]" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9999FF]" />
                   <span>{tech}</span>
                 </li>
               ))}
@@ -235,14 +235,14 @@ function ProjectModalContent({
 
         <div className="lg:col-span-5 space-y-6">
           <div>
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF00]">
+            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#9999FF]">
               Software Pipeline
             </h3>
             <div className="flex flex-wrap gap-2">
               {project.softwareUsed.map((sw) => (
                 <span
                   key={sw}
-                  className="border border-white/15 bg-[#080808] px-3 py-1.5 font-mono text-xs text-white"
+                  className="border border-white/15 bg-[#0B0D10] px-3 py-1.5 font-mono text-xs text-white"
                 >
                   {sw}
                 </span>
@@ -251,7 +251,7 @@ function ProjectModalContent({
           </div>
 
           <div>
-            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#C6FF00]">
+            <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#9999FF]">
               Production Credits
             </h3>
             <div className="divide-y divide-white/10 border-y border-white/10">
@@ -282,7 +282,7 @@ function ProjectModalContent({
               key={rel.id}
               type="button"
               onClick={() => onSelectProject(rel)}
-              className="group flex flex-col border border-white/10 bg-[#080808] p-3 text-left transition-colors hover:border-[#C6FF00]/60"
+              className="group flex flex-col border border-white/10 bg-[#0B0D10] p-3 text-left transition-colors hover:border-[#9999FF]/60"
             >
               <div className="relative mb-3 aspect-video w-full overflow-hidden">
                 <Image
@@ -293,14 +293,14 @@ function ProjectModalContent({
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C6FF00]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9999FF]">
                 {rel.category}
               </span>
               <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="font-display text-sm font-bold uppercase text-white group-hover:text-[#C6FF00]">
+                <span className="font-display text-sm font-bold uppercase text-white group-hover:text-[#9999FF]">
                   {rel.title}
                 </span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#999999] group-hover:text-[#C6FF00]" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#999999] group-hover:text-[#9999FF]" />
               </div>
             </button>
           ))}
@@ -341,7 +341,7 @@ export function ProjectModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#080808]/92 px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-12"
+          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#0B0D10]/92 px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-12"
         >
           <ProjectModalContent
             key={project.id}
