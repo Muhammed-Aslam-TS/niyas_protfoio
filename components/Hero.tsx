@@ -49,29 +49,30 @@ export function Hero({ ready = true }: HeroProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative bg-transparent px-3 pb-6 pt-20 sm:px-6 lg:px-8"
+      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-[#13161C]"
     >
-      {/* Clean Rounded Cinema Stage */}
-      <div className="relative mx-auto flex min-h-[78vh] max-w-[1440px] flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-[#13161C] p-6 sm:rounded-[30px] sm:p-10 lg:p-14">
-        {/* Background Video */}
-        <div
-          ref={videoWrapRef}
-          className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+      {/* Full-Screen Background Video */}
+      <div
+        ref={videoWrapRef}
+        className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+      >
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster={SITE_CONFIG.showreel.posterUrl}
+          className="h-full w-full scale-[1.08] object-cover opacity-55"
         >
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster={SITE_CONFIG.showreel.posterUrl}
-            className="h-full w-full scale-[1.08] object-cover opacity-55"
-          >
-            <source src={SITE_CONFIG.showreel.heroLoopUrl} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/50 to-[#0B0D10]/70" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(153,153,255,0.16),transparent_50%)]" />
-        </div>
+          <source src={SITE_CONFIG.showreel.heroLoopUrl} type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/50 to-[#0B0D10]/70" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_22%,rgba(153,153,255,0.16),transparent_50%)]" />
+      </div>
+
+      {/* Full-Screen Content Container */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-between px-5 pb-6 pt-24 sm:px-8 sm:pb-8 sm:pt-28 lg:px-12">
 
         {/* Minimal Top Row */}
         <motion.div
@@ -157,7 +158,7 @@ export function Hero({ ready = true }: HeroProps) {
       </div>
 
       {/* Subtle Bottom Metadata Strip */}
-      <div className="mx-auto mt-3.5 flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#999999]">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 font-mono text-[10px] uppercase tracking-[0.16em] text-[#999999] sm:px-8 lg:px-12">
         <div className="flex flex-wrap items-center gap-3">
           <span>[LOS ANGELES · REMOTE]</span>
           <span className="text-white/20">/</span>

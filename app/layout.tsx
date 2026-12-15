@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { CustomCursor } from "@/components/CustomCursor";
@@ -7,23 +7,24 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressHUD } from "@/components/ScrollProgressHUD";
 import { AfterEffectsBackdrop } from "@/components/AfterEffectsBackdrop";
+import { FloatingSocialPopup } from "@/components/FloatingSocialPopup";
 import { SITE_CONFIG } from "@/data/site";
 
-const displayFont = Outfit({
+const displayFont = Plus_Jakarta_Sans({
   variable: "--font-display-face",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const bodyFont = Inter({
+  variable: "--font-body-face",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const bodyFont = DM_Sans({
-  variable: "--font-body-face",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const monoFont = IBM_Plex_Mono({
+const monoFont = JetBrains_Mono({
   variable: "--font-mono-face",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CustomCursor />
           <ScrollProgressHUD />
           <Navbar />
+          <FloatingSocialPopup />
           <AfterEffectsBackdrop />
           <div className="film-grain pointer-events-none fixed inset-0 z-[2] opacity-30" aria-hidden="true" />
           <div className="relative z-10 flex min-h-screen flex-col">

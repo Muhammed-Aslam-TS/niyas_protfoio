@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Play } from "lucide-react";
@@ -19,24 +19,13 @@ export function ProjectCard({
   onSelect,
 }: ProjectCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
+  useEffect(() => {
     const vid = videoRef.current;
     if (vid) {
       vid.play().catch(() => {});
     }
-  };
-
-  const handleMouseLeave = () => {
-    setIsHovered(false);
-    const vid = videoRef.current;
-    if (vid) {
-      vid.pause();
-      vid.currentTime = 0;
-    }
-  };
+  }, []);
 
   return (
     <motion.article
@@ -50,8 +39,6 @@ export function ProjectCard({
       <button
         type="button"
         onClick={() => onSelect(project)}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
         data-cursor="WATCH"
         className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9999FF] rounded-2xl"
       >
@@ -67,21 +54,19 @@ export function ProjectCard({
             src={project.thumbnail}
             alt={`${project.title} — ${project.category}`}
             fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.04] ${
-              isHovered ? "opacity-20" : "opacity-100"
-            }`}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
 
           <video
             ref={videoRef}
+            autoPlay
             muted
             loop
             playsInline
-            preload="none"
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-400 ${
-              isHovered ? "opacity-100" : "opacity-0"
-            }`}
+            preload="metadata"
+            poster={project.thumbnail}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           >
             <source src={project.videoUrl} type="video/mp4" />
           </video>

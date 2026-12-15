@@ -12,8 +12,8 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative px-3 pb-4 pt-6 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1440px] rounded-[28px] border border-white/10 bg-[#13161C] px-6 pb-10 pt-14 sm:px-10 lg:px-12">
+    <footer className="relative w-full border-t border-white/10 bg-[#13161C]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 sm:px-8 lg:px-12">
         <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12 md:items-end">
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">

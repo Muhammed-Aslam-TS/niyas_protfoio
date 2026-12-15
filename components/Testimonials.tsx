@@ -1,21 +1,36 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { StudioSectionHeader } from "@/components/StudioSectionHeader";
-import { CINEMA_EASE } from "@/lib/animations";
+import { CINEMA_EASE, prefersReducedMotion } from "@/lib/animations";
+
+const AUTOPLAY_MS = 4500;
 
 export function Testimonials() {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const current = TESTIMONIALS[index];
 
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion()) return;
+    const timer = setInterval(() => {
+      setDirection(1);
+      setIndex((i) => (i + 1) % TESTIMONIALS.length);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
   const prev = () => {
+    setDirection(-1);
     setIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
   };
 
   const next = () => {
+    setDirection(1);
     setIndex((i) => (i + 1) % TESTIMONIALS.length);
   };
 
@@ -89,15 +104,20 @@ export function Testimonials() {
           </div>
 
           {/* Animated Quote Slider Card */}
-          <div className="relative flex min-h-[300px] flex-col justify-between rounded-[24px] border border-white/10 bg-[#13161C] p-7 sm:p-10 lg:col-span-8">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-[#13161C] p-7 sm:p-10 lg:col-span-8"
+          >
             <Quote className="mb-5 h-8 w-8 text-[#9999FF]/65" />
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
+                custom={direction}
+                initial={{ opacity: 0, x: direction * 28 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -direction * 28 }}
                 transition={{ duration: 0.45, ease: CINEMA_EASE }}
                 className="flex-1"
               >
@@ -123,17 +143,36 @@ export function Testimonials() {
             </AnimatePresence>
 
             <div className="mt-6 flex items-center gap-2">
-              {TESTIMONIALS.map((item, i) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setIndex(i)}
-                  aria-label={`View testimonial ${i + 1}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    i === index ? "w-10 bg-[#9999FF]" : "w-3 bg-white/20 hover:bg-white/40"
-                  }`}
-                />
-              ))}
+              {TESTIMONIALS.map((item, i) => {
+                const isActive = i === index;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setDirection(i > index ? 1 : -1);
+                      setIndex(i);
+                    }}
+                    aria-label={`View testimonial ${i + 1}`}
+                    className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${
+                      isActive ? "w-10 bg-white/20" : "w-3 bg-white/20 hover:bg-white/40"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        key={`${current.id}-${isPaused ? "paused" : "play"}`}
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: isPaused ? 0 : 1 }}
+                        transition={{
+                          duration: isPaused ? 0.2 : AUTOPLAY_MS / 1000,
+                          ease: "linear",
+                        }}
+                        className="absolute inset-0 origin-left rounded-full bg-[#9999FF]"
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

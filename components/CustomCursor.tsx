@@ -6,8 +6,7 @@ import { ensureGsapRegistered, prefersReducedMotion } from "@/lib/animations";
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<string>("");
-  const [variant, setVariant] = useState<"default" | "pointer" | "label">("default");
+  const [variant, setVariant] = useState<"default" | "pointer">("default");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -43,24 +42,10 @@ export function CustomCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const cursorTarget = target.closest("[data-cursor]") as HTMLElement | null;
-      if (cursorTarget) {
-        const text = cursorTarget.getAttribute("data-cursor") || "";
-        if (text) {
-          setLabel(text);
-          setVariant("label");
-          return;
-        }
-      }
-
-      const interactive = target.closest("a, button, input, textarea, select, [role='button']");
-      if (interactive) {
-        setLabel("");
-        setVariant("pointer");
-      } else {
-        setLabel("");
-        setVariant("default");
-      }
+      const interactive = target.closest(
+        "a, button, input, textarea, select, [role='button'], [data-cursor]"
+      );
+      setVariant(interactive ? "pointer" : "default");
     };
 
     const handleLeave = () => {
@@ -93,27 +78,15 @@ export function CustomCursor() {
         ref={cursorRef}
         style={{ opacity: 0 }}
         className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-[width,height,background-color,border-color] duration-200 flex items-center justify-center ${
-          variant === "label"
-            ? "h-20 w-20 bg-[#9999FF] text-[#0B0D10] border border-[#9999FF]"
-            : variant === "pointer"
-            ? "h-11 w-11 border border-[#9999FF] bg-[#9999FF]/10"
-            : "h-8 w-8 border border-white/40 bg-transparent"
+          variant === "pointer"
+            ? "h-10 w-10 border border-[#9999FF] bg-[#9999FF]/10"
+            : "h-7 w-7 border border-white/40 bg-transparent"
         }`}
-      >
-        {variant === "label" && (
-          <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase">
-            {label}
-          </span>
-        )}
-      </div>
+      />
       <div
         ref={dotRef}
         style={{ opacity: 0 }}
-        className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-150 ${
-          variant === "label"
-            ? "h-0 w-0 opacity-0"
-            : "h-1.5 w-1.5 bg-[#9999FF]"
-        }`}
+        className="fixed top-0 left-0 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#9999FF] transition-opacity duration-150"
       />
     </div>
   );

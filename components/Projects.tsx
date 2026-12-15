@@ -121,9 +121,9 @@ export function Projects({ showArchiveLink = true }: ProjectsProps) {
           })}
         </div>
 
-        {/* Clean Balanced 2-Column Editorial Grid */}
+        {/* Clean Balanced 4-Column Editorial Grid */}
         {viewMode === "grid" ? (
-          <motion.div layout className="grid gap-x-7 gap-y-12 md:grid-cols-2">
+          <motion.div layout className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
                 <ProjectCard

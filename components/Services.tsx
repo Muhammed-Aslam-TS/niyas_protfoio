@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Plus, Minus } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { SERVICES } from "@/data/services";
 import { StudioSectionHeader } from "@/components/StudioSectionHeader";
 import { scrollToTarget } from "@/components/SmoothScrollProvider";
@@ -10,7 +10,6 @@ import { CINEMA_EASE, ensureGsapRegistered, prefersReducedMotion } from "@/lib/a
 
 export function Services() {
   const containerRef = useRef<HTMLElement>(null);
-  const [activeIdx, setActiveIdx] = useState<number>(0);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -18,17 +17,17 @@ export function Services() {
     if (!container) return;
 
     const { gsap } = ensureGsapRegistered();
-    const rows = container.querySelectorAll("[data-service-row]");
+    const cards = container.querySelectorAll("[data-service-card]");
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        rows,
-        { opacity: 0, y: 20 },
+        cards,
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          stagger: 0.05,
+          stagger: 0.06,
           ease: "power3.out",
           scrollTrigger: {
             trigger: container,
@@ -57,98 +56,68 @@ export function Services() {
           description="End-to-end editorial, animation, and color pipelines engineered for agencies, film directors, and global brands."
         />
 
-        {/* Videofolio Bracketed [001]–[008] Expandable Showcase Cards */}
-        <div className="space-y-3">
-          {SERVICES.map((service, index) => {
-            const isOpen = activeIdx === index;
+        {/* Videofolio Bracketed [001]–[008] Interactive Hover Cards */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((service) => {
             const code = `[0${service.number}]`;
             return (
-              <div
+              <motion.div
                 key={service.number}
-                data-service-row
-                onMouseEnter={() => setActiveIdx(index)}
-                className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                  isOpen
-                    ? "border-[#9999FF]/55 bg-[#13161C]"
-                    : "border-white/10 bg-[#101318] hover:border-white/25"
-                }`}
+                data-service-card
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3, ease: CINEMA_EASE }}
+                onClick={() => scrollToTarget("#contact")}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    scrollToTarget("#contact");
+                  }
+                }}
+                className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#101318] p-6 transition-colors duration-300 hover:border-[#9999FF]/55 hover:bg-[#13161C] hover:shadow-[0_18px_40px_-15px_rgba(153,153,255,0.22)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9999FF]"
               >
-                <button
-                  type="button"
-                  onClick={() => setActiveIdx(isOpen ? -1 : index)}
-                  aria-expanded={isOpen}
-                  className="flex w-full flex-col gap-2.5 px-5 py-4 text-left sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5"
-                >
-                  <div className="flex items-baseline gap-4 sm:gap-5">
-                    <span
-                      className={`font-mono text-[11px] tracking-[0.16em] ${
-                        isOpen ? "text-[#9999FF]" : "text-[#999999]"
-                      }`}
-                    >
+                {/* Hover Top Accent Line & Ambient Glow */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#9999FF] via-[#9999FF]/60 to-transparent transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#9999FF]/15 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
+
+                <div>
+                  {/* Card Top Row */}
+                  <div className="mb-6 flex items-center justify-between">
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-[#999999] transition-colors duration-300 group-hover:text-[#9999FF]">
                       {code}
                     </span>
-                    <h3
-                      className={`font-display text-lg sm:text-xl font-semibold tracking-tight transition-colors ${
-                        isOpen ? "text-[#9999FF]" : "text-white"
-                      }`}
-                    >
-                      {service.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#999999]">
-                      {service.subtitle}
-                    </span>
-                    <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        isOpen
-                          ? "border-[#9999FF] bg-[#9999FF] text-[#0B0D10]"
-                          : "border-white/15 bg-[#0B0D10] text-white"
-                      }`}
-                    >
-                      {isOpen ? <Minus className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0D10] text-white/80 transition-all duration-300 group-hover:scale-105 group-hover:border-[#9999FF] group-hover:bg-[#9999FF] group-hover:text-[#0B0D10]">
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
                   </div>
-                </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: CINEMA_EASE }}
-                      className="overflow-hidden"
-                    >
-                      <div className="grid gap-5 border-t border-white/10 px-5 pb-5 pt-4 sm:px-7 sm:pl-16 lg:grid-cols-12 lg:items-center">
-                        <p className="lg:col-span-6 text-xs sm:text-sm leading-relaxed text-white/80">
-                          {service.description}
-                        </p>
+                  {/* Subtitle & Title */}
+                  <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9999FF]/85">
+                    {service.subtitle}
+                  </p>
+                  <h3 className="mb-3 font-display text-lg sm:text-xl font-semibold tracking-tight text-white transition-colors duration-300 group-hover:text-[#9999FF]">
+                    {service.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-white/70">
+                    {service.description}
+                  </p>
+                </div>
 
-                        <div className="lg:col-span-6 flex flex-wrap items-center gap-2 lg:justify-end">
-                          {service.deliverables.map((item) => (
-                            <span
-                              key={item}
-                              className="rounded-full border border-white/12 bg-[#0B0D10] px-3.5 py-1.5 font-mono text-[11px] text-white/85"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                          <button
-                            type="button"
-                            onClick={() => scrollToTarget("#contact")}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#9999FF] px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B0D10] hover:bg-white"
-                          >
-                            Book Service
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                {/* Deliverables & Book Hint */}
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {service.deliverables.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-white/10 bg-[#0B0D10]/80 px-2.5 py-1 font-mono text-[10px] text-white/75 transition-colors duration-300 group-hover:border-[#9999FF]/25 group-hover:text-white"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
             );
           })}
         </div>

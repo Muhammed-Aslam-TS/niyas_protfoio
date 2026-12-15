@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -14,26 +14,83 @@ interface AboutProps {
 
 const STUDIO_NUMBERS = [
   {
-    value: "8+",
+    target: 8,
+    suffix: "+",
     label: "Years Creating",
     note: "Helping directors and brands tell sharper stories through editorial & motion craft.",
   },
   {
-    value: "84+",
+    target: 84,
+    suffix: "+",
     label: "Films Delivered",
     note: "From rapid social launches to theatrical commercial spots and music films.",
   },
   {
-    value: "140M+",
+    target: 140,
+    suffix: "M+",
     label: "Global Views",
     note: "Campaigns engineered to stop thumbs, hold tension, and earn replays.",
   },
   {
-    value: "18",
+    target: 18,
+    suffix: "",
     label: "Awards & Shortlists",
     note: "Recognized across international film festivals and commercial craft showcases.",
   },
 ];
+
+function CountUpNumber({ target, suffix }: { target: number; suffix: string }) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLParagraphElement>(null);
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (prefersReducedMotion()) {
+      setCount(target);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !hasAnimated.current) {
+          hasAnimated.current = true;
+          const duration = 1400;
+          const startTime = performance.now();
+
+          const tick = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.round(eased * target));
+            if (progress < 1) {
+              requestAnimationFrame(tick);
+            }
+          };
+
+          requestAnimationFrame(tick);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  return (
+    <p
+      ref={ref}
+      className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#9999FF] tabular-nums"
+    >
+      {count}
+      {suffix}
+    </p>
+  );
+}
 
 export function About({ showFullPageLink = true }: AboutProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -245,9 +302,7 @@ export function About({ showFullPageLink = true }: AboutProps) {
                 data-about-card
                 className="rounded-2xl border border-white/10 bg-[#13161C] p-6 transition-colors duration-300 hover:border-[#9999FF]/40"
               >
-                <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#9999FF]">
-                  {item.value}
-                </p>
+                <CountUpNumber target={item.target} suffix={item.suffix} />
                 <p className="mt-1.5 font-display text-sm font-semibold text-white">
                   {item.label}
                 </p>
